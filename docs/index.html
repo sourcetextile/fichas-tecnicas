@@ -2803,6 +2803,13 @@ input.deco-paleta-base-input:focus {
   flex-direction: column;
 }
 
+/* Nenhum bloco encolhe para caber na folha: sem isto o browser espremia a
+   faixa do fornecedor até ficar vazia. Se o conteúdo passar do A4, o
+   deco-print.js reduz a folha toda por igual (caberNaPagina). */
+.deco-sheet > * {
+  flex-shrink: 0;
+}
+
 /* --- cabecalho --- */
 /* Três blocos em linha: logótipo à esquerda, modelo/OF/técnica ao centro e os
    dados da fase à direita, todos centrados na vertical. */
@@ -16461,6 +16468,23 @@ const DecoPrint = (() => {
     return resultados.filter(r => !r.ok).map(r => r.descricao);
   }
 
+  // A folha tem a altura exata de um A4. Quando o conteúdo não cabe (paleta
+  // grande, muitos comentários...), reduz-se tudo por igual em vez de deixar o
+  // browser esconder blocos ou cortar o fim da página.
+  function caberNaPagina(sheet) {
+    const filhos = Array.from(sheet.children);
+    filhos.forEach(filho => { filho.style.zoom = ''; });
+    const passa = () => sheet.scrollHeight > sheet.clientHeight + 1;
+    if (!passa()) return;
+    let fator = sheet.clientHeight / sheet.scrollHeight;
+    for (let tentativa = 0; tentativa < 12; tentativa++) {
+      fator = Math.max(0.55, Math.floor(fator * 100) / 100);
+      filhos.forEach(filho => { filho.style.zoom = String(fator); });
+      if (!passa() || fator <= 0.55) return;
+      fator -= 0.01;
+    }
+  }
+
   async function imprimir(fichas) {
     const lista = (fichas || []).filter(Boolean);
     sheetsEl.innerHTML = '';
@@ -16491,6 +16515,8 @@ const DecoPrint = (() => {
         return;
       }
     }
+    // Só agora, com as imagens no sítio, é que a altura final é conhecida.
+    folhas.forEach(caberNaPagina);
     window.print();
   }
 
@@ -17092,8 +17118,10 @@ const DecoEditor = (() => {
     }
     if (!Array.isArray(alvo.posicoes)) alvo.posicoes = [];
     alvo.posicoes = alvo.posicoes.map(pos => migratePosicao(pos, alvo.tamanhos));
-    while (alvo.posicoes.length < 3) {
-      alvo.posicoes.push(blankPosicao({ valores: alvo.tamanhos.map(() => '') }));
+    // Só uma ficha sem linhas nenhumas recebe as 3 em branco de partida; antes
+    // completava sempre até 3, e uma linha apagada voltava ao reabrir.
+    if (!alvo.posicoes.length) {
+      for (let i = 0; i < 3; i++) alvo.posicoes.push(blankPosicao({ valores: alvo.tamanhos.map(() => '') }));
     }
     if (!alvo.croqui || typeof alvo.croqui !== 'object') alvo.croqui = {};
     if (!alvo.paleta || typeof alvo.paleta !== 'object') alvo.paleta = {};

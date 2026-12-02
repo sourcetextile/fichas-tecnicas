@@ -1546,6 +1546,13 @@ input.deco-paleta-base-input:focus {
   flex-direction: column;
 }
 
+/* Nenhum bloco encolhe para caber na folha: sem isto o browser espremia a
+   faixa do fornecedor até ficar vazia. Se o conteúdo passar do A4, o
+   deco-print.js reduz a folha toda por igual (caberNaPagina). */
+.deco-sheet > * {
+  flex-shrink: 0;
+}
+
 /* --- cabecalho --- */
 /* Três blocos em linha: logótipo à esquerda, modelo/OF/técnica ao centro e os
    dados da fase à direita, todos centrados na vertical. */

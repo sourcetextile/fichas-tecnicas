@@ -399,6 +399,23 @@ const DecoPrint = (() => {
     return resultados.filter(r => !r.ok).map(r => r.descricao);
   }
 
+  // A folha tem a altura exata de um A4. Quando o conteúdo não cabe (paleta
+  // grande, muitos comentários...), reduz-se tudo por igual em vez de deixar o
+  // browser esconder blocos ou cortar o fim da página.
+  function caberNaPagina(sheet) {
+    const filhos = Array.from(sheet.children);
+    filhos.forEach(filho => { filho.style.zoom = ''; });
+    const passa = () => sheet.scrollHeight > sheet.clientHeight + 1;
+    if (!passa()) return;
+    let fator = sheet.clientHeight / sheet.scrollHeight;
+    for (let tentativa = 0; tentativa < 12; tentativa++) {
+      fator = Math.max(0.55, Math.floor(fator * 100) / 100);
+      filhos.forEach(filho => { filho.style.zoom = String(fator); });
+      if (!passa() || fator <= 0.55) return;
+      fator -= 0.01;
+    }
+  }
+
   async function imprimir(fichas) {
     const lista = (fichas || []).filter(Boolean);
     sheetsEl.innerHTML = '';
@@ -429,6 +446,8 @@ const DecoPrint = (() => {
         return;
       }
     }
+    // Só agora, com as imagens no sítio, é que a altura final é conhecida.
+    folhas.forEach(caberNaPagina);
     window.print();
   }
 

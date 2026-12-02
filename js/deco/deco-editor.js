@@ -285,8 +285,10 @@ const DecoEditor = (() => {
     }
     if (!Array.isArray(alvo.posicoes)) alvo.posicoes = [];
     alvo.posicoes = alvo.posicoes.map(pos => migratePosicao(pos, alvo.tamanhos));
-    while (alvo.posicoes.length < 3) {
-      alvo.posicoes.push(blankPosicao({ valores: alvo.tamanhos.map(() => '') }));
+    // Só uma ficha sem linhas nenhumas recebe as 3 em branco de partida; antes
+    // completava sempre até 3, e uma linha apagada voltava ao reabrir.
+    if (!alvo.posicoes.length) {
+      for (let i = 0; i < 3; i++) alvo.posicoes.push(blankPosicao({ valores: alvo.tamanhos.map(() => '') }));
     }
     if (!alvo.croqui || typeof alvo.croqui !== 'object') alvo.croqui = {};
     if (!alvo.paleta || typeof alvo.paleta !== 'object') alvo.paleta = {};
