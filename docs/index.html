@@ -29,10 +29,14 @@
    ===================================================================== */
 :root {
   color-scheme: light;
-  --bg: #E3DCCD;
+  /* Bege institucional Sourcetextile — Pantone 14-1014 TCX, RGB 203 191 162.
+     Única definição da cor de fundo: não repetir o valor noutros ficheiros
+     (ver CLAUDE.md, "Identidade visual"). */
+  --brand-bege: #CBBFA2;
+  --bg: var(--brand-bege);
   --card: #FFFFFF;
   --ink: #1A1A1A;
-  --muted: #5C5247;          /* ≥4.5:1 sobre --bg e --card */
+  --muted: #4F463C;          /* ≥4.5:1 sobre --bg (5,1:1) e --card (9,2:1) */
   --line: rgba(26, 26, 26, 0.22);
   --line-strong: rgba(26, 26, 26, 0.48);
   --line-brown: rgba(92, 82, 71, 0.60);       /* separador escuro entre campos */
