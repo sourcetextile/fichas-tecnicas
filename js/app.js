@@ -2,12 +2,12 @@ const App = (() => {
   const ZONES = Generator.ZONES;
   const BLANK = Generator.BLANK_OPTION;
 
-  // Disposição pedida da grelha (4 por linha)
+  // Disposição pedida da grelha (5 por linha em ecrãs largos)
   const TYPE_ORDER = [
     'Calças', 'Calções', 'Saia', 'Boxers',
     'Sweat', 'Sweat capuz', 'Casaco', 'Casaco capuz',
     'T-shirt', 'Top', 'Camisa', 'Polo',
-    'Vestido', 'Macacão'
+    'Vestido', 'Macacão', 'Gorro'
   ];
 
   const MAX_ROWS = 30;          // nº máximo de instâncias num campo repetível

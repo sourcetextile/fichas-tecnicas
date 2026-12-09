@@ -107,6 +107,17 @@ const SKETCHES = {
   <path d="M52 38 L68 38 L68 48 L52 48 Z"/>
 </svg>`,
 
+  'Gorro': `${SVG_OPEN}
+  <circle cx="60" cy="22" r="7"/>
+  <path d="M30 92 C30 52 44 30 60 29 C76 30 90 52 90 92"/>
+  <path d="M30 92 L90 92 L90 116 L30 116 Z"/>
+  <path d="M44 92 L44 116"/>
+  <path d="M52 92 L52 116"/>
+  <path d="M60 92 L60 116"/>
+  <path d="M68 92 L68 116"/>
+  <path d="M76 92 L76 116"/>
+</svg>`,
+
   '_fallback': `${SVG_OPEN}
   <path d="M30 40 L90 40 L90 120 L30 120 Z"/>
   <path d="M45 40 L45 30 L75 30 L75 40"/>

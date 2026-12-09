@@ -11428,6 +11428,136 @@ const CAMPOS_DATA = {
           "notas": null,
           "repetivel": false,
           "ordemCampo": 6
+        },
+        {
+          "tipoPeca": "Gorro",
+          "ordemTipo": 15,
+          "campo": "Laterais",
+          "subcategoria": null,
+          "zona": "Confeção",
+          "tipo": "Variável",
+          "obrigatorio": false,
+          "opcoes": null,
+          "notas": null,
+          "repetivel": false,
+          "ordemCampo": 1
+        },
+        {
+          "tipoPeca": "Gorro",
+          "ordemTipo": 15,
+          "campo": "Rachas",
+          "subcategoria": null,
+          "zona": "Confeção",
+          "tipo": "Variável",
+          "obrigatorio": false,
+          "opcoes": null,
+          "notas": null,
+          "repetivel": false,
+          "ordemCampo": 2
+        },
+        {
+          "tipoPeca": "Gorro",
+          "ordemTipo": 15,
+          "campo": "Outros",
+          "subcategoria": null,
+          "zona": "Confeção",
+          "tipo": "Variável",
+          "obrigatorio": false,
+          "opcoes": null,
+          "notas": null,
+          "repetivel": false,
+          "ordemCampo": 3
+        },
+        {
+          "tipoPeca": "Gorro",
+          "ordemTipo": 15,
+          "campo": "Outros",
+          "subcategoria": null,
+          "zona": "Embalagem",
+          "tipo": "Variável",
+          "obrigatorio": false,
+          "opcoes": null,
+          "notas": null,
+          "repetivel": false,
+          "ordemCampo": 4
+        },
+        {
+          "tipoPeca": "Gorro",
+          "ordemTipo": 15,
+          "campo": "Molde base",
+          "subcategoria": null,
+          "zona": "Corte",
+          "tipo": "Variável",
+          "obrigatorio": false,
+          "opcoes": null,
+          "notas": null,
+          "repetivel": false,
+          "ordemCampo": 5
+        },
+        {
+          "tipoPeca": "Gorro",
+          "ordemTipo": 15,
+          "campo": "Malha principal",
+          "subcategoria": null,
+          "zona": "Corte",
+          "tipo": "Fixo",
+          "obrigatorio": false,
+          "opcoes": "\"\", Riscas, Com direção, Com rapport, Posicional",
+          "notas": null,
+          "repetivel": false,
+          "ordemCampo": 6
+        },
+        {
+          "tipoPeca": "Gorro",
+          "ordemTipo": 15,
+          "campo": "Malhas secundárias",
+          "subcategoria": null,
+          "zona": "Corte",
+          "tipo": "Variável",
+          "obrigatorio": false,
+          "opcoes": null,
+          "notas": null,
+          "repetivel": false,
+          "ordemCampo": 7
+        },
+        {
+          "tipoPeca": "Gorro",
+          "ordemTipo": 15,
+          "campo": "Entretelas",
+          "subcategoria": null,
+          "zona": "Corte",
+          "tipo": "Fixo",
+          "obrigatorio": false,
+          "opcoes": "4014, 9220, 403-DY, 83-1000",
+          "notas": null,
+          "repetivel": false,
+          "ordemCampo": 8
+        },
+        {
+          "tipoPeca": "Gorro",
+          "ordemTipo": 15,
+          "campo": "Coloretes",
+          "subcategoria": null,
+          "zona": "Corte",
+          "tipo": "Fixo",
+          "obrigatorio": false,
+          "opcoes": "Ourela a ourela, Correr da malha, Viés",
+          "notas": null,
+          "repetivel": false,
+          "ordemCampo": 9
+        },
+        {
+          "tipoPeca": "Gorro",
+          "ordemTipo": 15,
+          "campo": "Outros",
+          "subcategoria": null,
+          "zona": "Corte",
+          "tipo": "Variável",
+          "obrigatorio": false,
+          "opcoes": null,
+          "notas": null,
+          "repetivel": false,
+          "ordemCampo": 10
         }
       ]
     }
@@ -11544,6 +11674,17 @@ const SKETCHES = {
   <path d="M46 30 L74 30 L74 56 L86 56 L88 126 L68 126 L61 80 Q60 76 59 80 L52 126 L32 126 L34 56 L46 56 Z"/>
   <path d="M34 62 L86 62"/>
   <path d="M52 38 L68 38 L68 48 L52 48 Z"/>
+</svg>`,
+
+  'Gorro': `${SVG_OPEN}
+  <circle cx="60" cy="22" r="7"/>
+  <path d="M30 92 C30 52 44 30 60 29 C76 30 90 52 90 92"/>
+  <path d="M30 92 L90 92 L90 116 L30 116 Z"/>
+  <path d="M44 92 L44 116"/>
+  <path d="M52 92 L52 116"/>
+  <path d="M60 92 L60 116"/>
+  <path d="M68 92 L68 116"/>
+  <path d="M76 92 L76 116"/>
 </svg>`,
 
   '_fallback': `${SVG_OPEN}
@@ -12754,12 +12895,12 @@ const App = (() => {
   const ZONES = Generator.ZONES;
   const BLANK = Generator.BLANK_OPTION;
 
-  // Disposição pedida da grelha (4 por linha)
+  // Disposição pedida da grelha (5 por linha em ecrãs largos)
   const TYPE_ORDER = [
     'Calças', 'Calções', 'Saia', 'Boxers',
     'Sweat', 'Sweat capuz', 'Casaco', 'Casaco capuz',
     'T-shirt', 'Top', 'Camisa', 'Polo',
-    'Vestido', 'Macacão'
+    'Vestido', 'Macacão', 'Gorro'
   ];
 
   const MAX_ROWS = 30;          // nº máximo de instâncias num campo repetível
