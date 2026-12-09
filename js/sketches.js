@@ -118,6 +118,20 @@ const SKETCHES = {
   <path d="M76 92 L76 116"/>
 </svg>`,
 
+  'Body': `${SVG_OPEN}
+  <path d="M46 24 C52 31 68 31 74 24 L88 28 L106 52 L96 62 L82 54 L80 82 L88 104 L72 112 L72 120 L48 120 L48 112 L32 104 L40 82 L38 54 L24 62 L14 52 L32 28 Z"/>
+  <path d="M46 24 C52 34 68 34 74 24"/>
+  <path d="M48 112 L72 112"/>
+  <circle cx="56" cy="116" r="1.4" fill="currentColor"/>
+  <circle cx="64" cy="116" r="1.4" fill="currentColor"/>
+</svg>`,
+
+  'Legging': `${SVG_OPEN}
+  <path d="M40 22 L80 22 L80 34 L72 126 L63 126 L60 60 L57 126 L48 126 L40 34 Z"/>
+  <path d="M40 34 L80 34"/>
+  <path d="M60 34 L60 52"/>
+</svg>`,
+
   '_fallback': `${SVG_OPEN}
   <path d="M30 40 L90 40 L90 120 L30 120 Z"/>
   <path d="M45 40 L45 30 L75 30 L75 40"/>

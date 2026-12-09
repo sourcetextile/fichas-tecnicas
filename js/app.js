@@ -2,14 +2,6 @@ const App = (() => {
   const ZONES = Generator.ZONES;
   const BLANK = Generator.BLANK_OPTION;
 
-  // Disposição pedida da grelha (5 por linha em ecrãs largos)
-  const TYPE_ORDER = [
-    'Calças', 'Calções', 'Saia', 'Boxers',
-    'Sweat', 'Sweat capuz', 'Casaco', 'Casaco capuz',
-    'T-shirt', 'Top', 'Camisa', 'Polo',
-    'Vestido', 'Macacão', 'Gorro'
-  ];
-
   const MAX_ROWS = 30;          // nº máximo de instâncias num campo repetível
   const SAVE_DEBOUNCE = 300;    // ms — auto-save enquanto se escreve
 
@@ -61,7 +53,10 @@ const App = (() => {
     key: slug(`${row.tipoPeca}-${row.zona}-${row.campo}-${row.subcategoria || ''}-${index}`)
   }));
   const typesInData = new Set(allRows.map(row => row.tipoPeca));
-  const orderedTypes = TYPE_ORDER.filter(type => typesInData.has(type));
+  // A grelha segue a ordem alfabética (português), por isso um tipo novo
+  // entra no sítio certo sem mexer aqui.
+  const orderedTypes = [...typesInData].sort((a, b) =>
+    a.localeCompare(b, 'pt', { sensitivity: 'base' }));
 
   let currentType = null;
   let currentRows = [];
