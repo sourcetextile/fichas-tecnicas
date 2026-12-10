@@ -5473,6 +5473,8 @@ html body .ml-btn {
 }
 @media (max-width: 1099px) {
   html body .ml-side { border-radius: 0; }
+  /* Sem sessão iniciada o menu está escondido: o botão «Menu» não abriria nada e tapava o logótipo. */
+  html body:not(.ml-on) .ml-btn { display: none; }
 }
 
 /* ---------- 4. Cabeçalho da página ---------------------------------------- */
