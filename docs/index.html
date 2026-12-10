@@ -5335,6 +5335,380 @@ textarea.ip-ed-campo.is-notas { height: auto !important; padding: 6px 8px !impor
 }
 
 </style>
+  <style>
+/* =====================================================================
+   Fichas Técnicas — camada visual C3 «Industrial equilibrado» (10/12/2026)
+
+   A mesma identidade do Portal da SourceTextile e das apps da NAS:
+   fundo bege claro derivado do bege institucional, cartões brancos,
+   navegação escura, cantos de 6 px, sem sombras, Helvetica Neue.
+
+   Regras desta camada:
+   - É carregada por último e só muda a APARÊNCIA. Não esconde, não
+     acrescenta e não reordena funcionalidades; o JavaScript não muda.
+   - Tudo o que muda o aspeto está dentro de @media screen: a impressão
+     (folha A4 das fichas de decoração) fica exatamente como estava.
+   - A folha de impressão (#decoPrintScreen) é montada no ecrã, fora do
+     campo de visão, e é medida para caber no A4. Por isso nenhuma regra
+     genérica desta camada lhe toca (:not(#decoPrintScreen *)).
+   - Tipografia: Helvetica Neue instalada no Windows, só por local()
+     (nenhum ficheiro de fonte é alojado nem descarregado). Sem ela,
+     Segoe UI.
+   - Bege institucional: continua definido só em styles.css
+     (--brand-bege); aqui usa-se var(--brand-bege).
+   - Reverter: retirar a linha deste ficheiro em template.hosted.html.
+   - Nunca escrever a etiqueta de fecho de style neste ficheiro: o build
+     embute-o num bloco style e fechá-lo-ia antes do tempo.
+   ===================================================================== */
+
+@font-face { font-family: "ST Helvetica Neue"; font-style: normal; font-weight: 100 500; src: local("Helvetica Neue Roman"), local("HelveticaNeue-Roman"); }
+@font-face { font-family: "ST Helvetica Neue"; font-style: normal; font-weight: 600 900; src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"); }
+
+@media screen {
+
+/* ---------- 1. Tokens ---------------------------------------------------- */
+:root {
+  --c3-brand: var(--brand-bege);      /* #CBBFA2, definido em styles.css */
+  --c3-bg: #EAE4D7;                   /* fundo de trabalho, derivado do bege institucional */
+  --c3-tint: #F6F3EC;
+  --c3-tint-2: #EFEADF;
+  --c3-paper: #FFFFFF;
+  --c3-ink: #1A1A1A;
+  --c3-soft: #4F463C;                 /* 7,6:1 sobre o fundo, 9,2:1 sobre branco */
+  --c3-line: #CFC7B4;
+  --c3-line-2: #E6E0D3;
+  --c3-field: #8F8676;                /* rebordo dos campos (3:1 sobre branco) */
+  --c3-side: #1A1A1A;
+  --c3-side-ink: #D8CFB8;
+  --c3-amber: #D9A22B;
+  --c3-ok: #2F6B3E;  --c3-ok-bg: #E4F1E7;
+  --c3-bad: #A1281D; --c3-bad-bg: #FBE7E4;
+  --c3-font: "ST Helvetica Neue", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --c3-rad: 6px;
+  --c3-rad-s: 4px;
+  --c3-ring: 2px solid #D9A22B;
+
+  /* As variáveis que a app já usa passam a apontar para o C3. */
+  --bg: var(--c3-bg);
+  --card: var(--c3-paper);
+  --ink: var(--c3-ink);
+  --muted: var(--c3-soft);
+  --line: var(--c3-line);
+  --line-strong: #A39A88;
+  --line-brown: rgba(79, 70, 60, 0.55);
+  --line-brown-soft: rgba(79, 70, 60, 0.22);
+  --field-bg: var(--c3-paper);
+  --chip-bg: var(--c3-tint-2);
+  --panel-bg: var(--c3-tint);
+  --radius: var(--c3-rad);
+  --radius-lg: var(--c3-rad);
+  --control-h: 38px;
+  --focus-ring: 0 0 0 2px var(--c3-amber);
+}
+
+/* ---------- 2. Base ------------------------------------------------------ */
+html, body { background: var(--c3-bg); }
+body {
+  color: var(--c3-ink);
+  font-family: var(--c3-font);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #F5E3AE; }
+:focus-visible { outline: var(--c3-ring); outline-offset: 2px; }
+h1, h2, h3, h4 { letter-spacing: 0; }
+
+/* Folha de impressão: fora do alcance desta camada (ver o topo). */
+
+/* ---------- 3. Menu lateral (js/menu-lateral.js): barra escura ------------ */
+/* Mesmo desenho do menu comum das apps da NAS (menu.js do Portal, C3). */
+/* Ecrã largo: barra encostada à esquerda, a toda a altura (as medidas da gaveta,
+   abaixo de 1100 px, ficam as do menu-lateral.js). */
+@media (min-width: 1100px) {
+  html body.ml-on { padding-left: 268px !important; }
+  html body.ml-on.ml-compacto { padding-left: 76px !important; }
+  html body .ml-side { left: 0; top: 0; bottom: 0; width: 268px; border-radius: 0; box-shadow: none; padding: 18px 12px 14px; }
+  html body.ml-compacto .ml-side { width: 76px; padding: 16px 10px 12px; }
+}
+html body .ml-side {
+  background: var(--c3-side); border: 0;
+  font-family: var(--c3-font); color: var(--c3-side-ink);
+  scrollbar-color: #4a4a4a transparent; scrollbar-width: thin;
+}
+html body .ml-side .ml-topo { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+html body .ml-side .ml-logo { height: 56px; background: #FFFFFF; }
+html body .ml-side .ml-nome { color: #FFFFFF; }
+html body .ml-side .ml-item {
+  border-radius: var(--c3-rad);
+  color: var(--c3-side-ink); font-weight: 400; background: transparent;
+}
+html body .ml-side .ml-item:hover { background: rgba(255, 255, 255, 0.07); color: #FFFFFF; }
+html body .ml-side .ml-item.ml-ativo,
+html body .ml-side .ml-item.ml-ativo:hover { background: var(--c3-brand); color: var(--c3-ink); font-weight: 700; }
+html body .ml-side .ml-ini { border-radius: var(--c3-rad); }
+html body .ml-side .ml-badge { border-radius: var(--c3-rad-s); background: rgba(255, 255, 255, 0.14); color: #FFFFFF; }
+html body .ml-side .ml-ativo .ml-badge { background: rgba(26, 26, 26, 0.16); color: var(--c3-ink); }
+html body .ml-side .ml-rodape { border-top: 1px solid rgba(255, 255, 255, 0.14); }
+html body .ml-side .ml-user { color: #A89F8C; }
+html body .ml-side .ml-user b { color: #FFFFFF; }
+html body .ml-side .ml-rec { border-radius: var(--c3-rad); color: #A89F8C; font-weight: 400; }
+html body .ml-side .ml-rec:hover { background: rgba(255, 255, 255, 0.07); color: #FFFFFF; }
+html body .ml-side .ml-sair {
+  border: 1px solid rgba(255, 255, 255, 0.24); border-radius: var(--c3-rad);
+  background: transparent; color: #FFFFFF; font-weight: 400;
+}
+html body .ml-side .ml-sair:hover { background: rgba(255, 255, 255, 0.07); }
+html body .ml-side .ml-portal,
+html body .ml-side .ml-portal:hover {
+  border-radius: var(--c3-rad); border: 0;
+  background: var(--c3-brand); color: var(--c3-ink); font-weight: 700;
+}
+html body .ml-side .ml-portal:hover { background: #D8CFB8; }
+html body .ml-side button:focus-visible,
+html body .ml-side a:focus-visible,
+html body .ml-btn:focus-visible { outline: var(--c3-ring); outline-offset: 2px; box-shadow: none; }
+html body .ml-btn {
+  border: 0; border-radius: var(--c3-rad);
+  background: var(--c3-side); color: #FFFFFF; font-family: var(--c3-font); font-weight: 400;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+@media (max-width: 1099px) {
+  html body .ml-side { border-radius: 0; }
+}
+
+/* ---------- 4. Cabeçalho da página ---------------------------------------- */
+html body .page-header #pageTitle {
+  font-size: 24px; line-height: 1.2; font-weight: 700; color: var(--c3-ink);
+}
+html body .page-header #pageDescription { color: var(--c3-soft); font-size: 13px; }
+html body .auth-status { color: var(--c3-soft); }
+
+/* ---------- 5. Cartões e painéis ------------------------------------------- */
+html body .card {
+  background: var(--c3-paper);
+  border: 1px solid var(--c3-line);
+  border-radius: var(--c3-rad);
+  box-shadow: none;
+}
+html body .login-card { padding: 28px; }
+html body .login-card h2 { font-size: 20px; font-weight: 700; }
+
+/* ---------- 6. Botões: retângulos de canto curto --------------------------- */
+html body :is(.primary, .secondary, .segmented) {
+  border-radius: var(--c3-rad);
+  min-height: 36px;
+  padding: 7px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0;
+  box-shadow: none;
+}
+html body .primary { background: var(--c3-ink); border-color: var(--c3-ink); color: #FFFFFF; min-height: 38px; padding: 8px 22px; font-size: 15px; }
+html body .primary:hover { background: #000000; }
+html body .secondary { background: var(--c3-paper); border-color: var(--c3-line); color: var(--c3-ink); }
+html body .secondary:hover { background: var(--c3-tint); border-color: var(--c3-ink); }
+html body :is(.primary, .secondary, .segmented, .chip, .tab):focus-visible { outline: var(--c3-ring); outline-offset: 2px; }
+
+/* ---------- 7. Separadores: um só estilo, sublinhado ------------------------ */
+html body .screen-tabs {
+  gap: 2px; padding: 0;
+  background: transparent; border: 0; border-bottom: 1px solid var(--c3-line); border-radius: 0;
+  display: flex;
+}
+html body .screen-tabs .tab {
+  min-height: 40px; padding: 8px 16px; margin-bottom: -1px;
+  border: 0; border-bottom: 3px solid transparent; border-radius: 0;
+  background: transparent; color: var(--c3-soft); font-weight: 400; font-size: 15px;
+}
+html body .screen-tabs .tab:hover { color: var(--c3-ink); background: transparent; }
+html body .screen-tabs .tab.active { background: transparent; color: var(--c3-ink); font-weight: 700; border-bottom-color: var(--c3-ink); }
+
+/* ---------- 8. Campos ------------------------------------------------------- */
+/* Especificidade baixa de propósito (0,1,3): ganha às regras de base de
+   styles.css (input[type="text"]…) mas não às dos componentes (#sectionDeco
+   input, .pp-… input), que guardam as suas alturas e casos especiais. As
+   cores dos componentes já mudam pelos tokens (--field-bg, --line, --radius). */
+html body :is(input[type="text"], input[type="password"], input[type="date"], input[type="number"], input[type="email"], input[type="tel"], input[type="search"], select, textarea) {
+  border-color: var(--c3-field);
+  border-radius: var(--c3-rad-s);
+  background-color: var(--c3-paper);
+  color: var(--c3-ink);
+  font-family: inherit;
+}
+/* O valor escrito nunca herda o negrito do rótulo (os campos fazem font: inherit). */
+html body label :is(input, select, textarea) { font-weight: 400; }
+/* Ficha técnica e entrada: campos de 38 px. Decoração, Pedidos e Ideia de preço
+   mantêm a escala compacta (32 px) que já tinham, para caberem as tabelas. */
+html body :is(#sectionFicha, #loginScreen) :is(input[type="text"], input[type="password"], input[type="date"], input[type="number"], input[type="email"], input[type="tel"], select) {
+  min-height: 38px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+html body :is(input, textarea)::placeholder { color: #7A705F; }
+html body :is(input[type=checkbox], input[type=radio]) { accent-color: var(--c3-ink); }
+html body .input-label { font-weight: 700; font-size: 14px; color: var(--c3-ink); }
+
+/* ---------- 9. Tabelas ------------------------------------------------------ */
+html body th:not(:where(#decoPrintScreen *)) { color: var(--c3-soft); border-color: var(--c3-line); }
+html body td:not(:where(#decoPrintScreen *)) { border-color: var(--c3-line-2); }
+
+/* ---------- 10. Ficha técnica: grelha de tipos, fichas guardadas ------------ */
+html body .section-bar h2 { font-size: 18px; font-weight: 700; }
+html body .step-number {
+  width: 28px; height: 28px; border-radius: var(--c3-rad);
+  background: var(--c3-ink); color: #FFFFFF; font-size: 14px;
+}
+html body .type-card {
+  border-radius: var(--c3-rad);
+  border-color: var(--c3-line);
+  box-shadow: none;
+}
+html body .type-card:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--c3-ink);
+}
+html body .type-card::after { border-radius: 3px; inset: 5px; }
+html body .type-name { font-weight: 700; font-size: 15px; }
+html body .saved-group-title {
+  border-radius: var(--c3-rad); border-color: var(--c3-line); font-size: 15px;
+}
+html body .saved-group-title:hover { border-color: var(--c3-ink); }
+html body .saved-group-count { border-radius: var(--c3-rad-s); background: var(--c3-tint-2); color: var(--c3-soft); }
+html body .saved-group[open] > .saved-group-title .saved-group-count { background: rgba(255, 255, 255, 0.18); color: #FFFFFF; }
+html body .saved-name { font-weight: 700; }
+
+/* ---------- 11. Ficha técnica: formulário e resultado ----------------------- */
+html body .form-title { font-size: 20px; font-weight: 700; }
+html body .header-details summary { border-radius: var(--c3-rad); font-size: 16px; }
+html body .zone-section,
+html body .results-panel,
+html body .output-panel { border-radius: var(--c3-rad); }
+html body .zone-title { border-radius: var(--c3-rad); }
+html body .chip {
+  border-radius: var(--c3-rad-s);
+  border-color: var(--c3-line);
+  background: var(--c3-paper);
+}
+html body .chip:hover { border-color: var(--c3-ink); }
+html body .chip.selected { background: var(--c3-ink); border-color: var(--c3-ink); color: #FFFFFF; }
+html body .output-box { border-radius: var(--c3-rad); }
+html body .version-toggle,
+html body .control-switch { border-radius: var(--c3-rad); border-color: var(--c3-line); background: var(--c3-tint); }
+html body .version-toggle .segmented { min-height: 30px; padding: 4px 14px; border-radius: var(--c3-rad-s); }
+html body .segmented.active { background: var(--c3-ink); color: #FFFFFF; }
+html body .repeat-row { border-radius: var(--c3-rad); border-color: var(--c3-line); }
+html body .repeat-remove { border-radius: var(--c3-rad); border-color: var(--c3-line); width: 38px; height: 38px; }
+html body .repeat-remove:hover { border-color: var(--c3-ink); }
+html body .field-label-title { font-weight: 700; }
+html body .zone-title { font-size: 18px; }
+
+/* ---------- 12. Fichas de decoração ----------------------------------------- */
+html body #sectionDeco .card { border-radius: var(--c3-rad); }
+html body #sectionDeco .input-label,
+html body #sectionDeco .deco-certificacao-label {
+  text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 700; color: var(--c3-soft);
+}
+html body #sectionDeco :is(input[type="text"], input[type="email"], input[type="date"], input[type="number"], input[type="tel"], select, textarea) {
+  border-radius: var(--c3-rad-s);
+}
+html body #sectionDeco .section-bar h2,
+html body #sectionDeco .deco-section-bar h2 { font-size: 15px; letter-spacing: 0; }
+html body #sectionDeco :is(.deco-subsection-title, .croqui-panel h3) { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 700; color: var(--c3-ink); }
+/* Fases SMS / PPS / Produção: o mesmo separador sublinhado do resto da app. */
+html body .deco-fases { padding: 0; gap: 2px; border: 0; border-bottom: 1px solid var(--c3-line); border-radius: 0; background: transparent; }
+html body .deco-fase {
+  margin-bottom: -1px; padding: 6px 14px; border-radius: 0; border-bottom: 3px solid transparent;
+  font-size: 14px; font-weight: 400; color: var(--c3-soft); background: transparent;
+}
+html body .deco-fase:hover { background: transparent; color: var(--c3-ink); }
+html body .deco-fase.active { background: transparent; color: var(--c3-ink); font-weight: 700; border-bottom-color: var(--c3-ink); }
+html body .deco-fase.is-vazia { opacity: 0.6; }
+html body .deco-fase-chip { border-radius: var(--c3-rad-s); letter-spacing: 0; }
+html body .deco-fase-chip.is-finalizada { border-color: var(--c3-ok); background: var(--c3-ok); color: #FFFFFF; }
+/* Tabela de posições: seleção e uniões na paleta C3 (eram azuis). */
+html body .deco-posicoes-table td.is-merged { background: var(--c3-tint-2); }
+html body .deco-posicoes-table td.is-selected { box-shadow: inset 0 0 0 2px var(--c3-amber); }
+html body .deco-posicoes-table th.is-drop-before { box-shadow: inset 3px 0 0 var(--c3-ink); }
+html body .deco-posicoes-table th.is-drop-after { box-shadow: inset -3px 0 0 var(--c3-ink); }
+html body .deco-pos-row--calc td { background: var(--c3-tint); color: var(--c3-ink); }
+html body .deco-posicoes-table :is(th, td),
+html body .deco-paleta-table :is(th, td) { border-color: var(--c3-line-2); }
+html body .deco-paleta-mark.is-marked { background: #FAF0D7; }
+html body :is(.deco-mini-button, .deco-tamanho-grip, .deco-desc-toggle) { border-radius: var(--c3-rad-s); }
+html body :is(.croqui-toolbar, .croqui-tool, .croqui-color, .croqui-width, .croqui-more > summary, .croqui-more__item, .croqui-selbar, .croqui-selbar__button) { border-radius: var(--c3-rad-s); }
+html body .croqui-tool.active { background: var(--c3-ink); color: #FFFFFF; }
+html body .deco-acab-chip { border-radius: var(--c3-rad-s); }
+html body :is(.deco-desc-menu, .croqui-more__menu, .deco-copy-options, .deco-copy-item) { border-radius: var(--c3-rad); }
+html body .deco-dialog__perigo.primary { background: var(--c3-bad); border-color: var(--c3-bad); }
+html body .deco-dialog__perigo.primary:hover { background: #8A1B11; }
+
+/* ---------- 13. Pedidos de preço -------------------------------------------- */
+/* Controlos em retângulo de canto curto (eram pílulas). As cores do semáforo
+   (verde / amarelo / vermelho, sempre com símbolo e palavra) não mudam. */
+html body :is(.pp-vistas, .pp-gps, .pp-kpi, .pp-toggle, .pp-desfazer, .pp-segmento, .pp-recente, .pp-chip, .pp-coluna__contagem, .pp-coluna__alerta, .pp-etiqueta, .pp-combo__tag, .pp-dn__aviso, .pp-sino) {
+  border-radius: var(--c3-rad);
+}
+html body :is(.pp-vista, .pp-gp) { border-radius: var(--c3-rad-s); }
+html body .pp-pesquisa { border-radius: var(--c3-rad-s) !important; }
+html body :is(.pp-vista, .pp-gp, .pp-segmento) { font-weight: 400; }
+html body :is(.pp-vista.is-ativo, .pp-gp.is-ativo, .pp-segmento.is-ativo, .pp-kpi.is-ativo, .pp-toggle.is-ativo) { font-weight: 700; }
+html body .pp-coluna {
+  border-radius: var(--c3-rad);
+  border-top: 3px solid var(--c3-ink);       /* as colunas distinguem-se pelo título; a cor fica para o semáforo */
+}
+html body .pp-coluna.is-fechado { border-top-color: var(--c3-field); }
+html body .pp-coluna__linha h3 { letter-spacing: 0; }
+html body .pp-card { border-radius: var(--c3-rad); }
+html body .pp-card::before { border-radius: var(--c3-rad) 0 0 var(--c3-rad); }
+html body .pp-card:hover { box-shadow: none; border-color: var(--c3-ink); }
+html body :is(.pp-icone, .pp-editor-data, .pp-erro, .pp-combo__menu, .pp-motivo, .pp-agora, .pp-toast) { border-radius: var(--c3-rad); }
+html body .pp-acao.is-neutra { border-color: var(--c3-ink); color: var(--c3-ink); }
+html body .pp-dfiltros,
+html body .pp-dcard { border-radius: var(--c3-rad); }
+html body .pp-dgrande { font-weight: 700; }
+html body .pp-hbar__pista { border-radius: var(--c3-rad-s); background: var(--c3-tint-2); }
+html body .pp-hbar__fill { border-radius: var(--c3-rad-s); }
+@keyframes c3-piscar {
+  0%   { box-shadow: 0 0 0 0 rgba(217, 162, 43, 0.75); }
+  60%  { box-shadow: 0 0 0 9px rgba(217, 162, 43, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(217, 162, 43, 0); }
+}
+html body .pp-card.is-destaque { animation-name: c3-piscar; }
+
+/* ---------- 14. Ideia de preço ---------------------------------------------- */
+/* As perdas continuam em três tons (baixa / média / alta), agora em castanhos
+   derivados do bege; o preço da tinturaria passa do azul-acinzentado para o grafite. */
+:root {
+  --ip-baixa: #B3A27F;
+  --ip-media: #8F7B5E;
+  --ip-alta: #4F3A26;
+}
+html body .ip-fill.is-preco { background: #4F463C; }
+html body .ip-pista { border-radius: var(--c3-rad-s); background: var(--c3-tint-2); }
+html body .ip-fill { border-radius: var(--c3-rad-s); }
+html body :is(.ip-estado.is-leitura, .ip-ed-mais, .ip-validade) { border-radius: var(--c3-rad); }
+html body .ip-peso input { border-radius: var(--c3-rad-s) !important; }
+html body .ip-margem { border-radius: var(--c3-rad); }
+html body :is(.ip-tab-caixa, .ip-lista) { border-radius: var(--c3-rad); }
+html body .ip-tab :is(.is-fixa, .is-peso, td.is-max) { background: #FAF0D7 !important; }
+html body .ip-tab thead :is(.is-peso, .is-fixa) { box-shadow: inset 0 -3px 0 var(--c3-amber); }
+
+/* ---------- 15. Ecrãs estreitos ---------------------------------------------- */
+/* Os botões da barra do formulário passam para a linha seguinte em vez de saírem do ecrã. */
+@media (max-width: 640px) {
+  html body .form-topbar { flex-wrap: wrap; }
+  html body .form-topbar-actions { flex-wrap: wrap; }
+}
+
+/* ---------- 16. Avisos e diálogos ------------------------------------------- */
+html body :is(.deco-copy-dialog, .deco-dialog, .pp-modal) { border-radius: var(--c3-rad); }
+
+/* ---------- 13. Rodapé ------------------------------------------------------ */
+html body .app-credit { color: var(--c3-soft); }
+
+}
+
+</style>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
