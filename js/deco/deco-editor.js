@@ -87,7 +87,9 @@ const DecoEditor = (() => {
     'XXS-XXL': ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'],
     'XXS-4XL': ['XXS', 'XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
     // Numeração de 2 em 2: 34, 36, 38 ... 46.
-    '34-46': ['34', '36', '38', '40', '42', '44', '46']
+    '34-46': ['34', '36', '38', '40', '42', '44', '46'],
+    // Escala de criança, por pares de idades.
+    '3/4-13/14': ['3/4', '5/6', '7/8', '9/10', '11/12', '13/14']
   };
 
   // Acabamentos à peça. Escolhem-se desta lista (podem ser vários) e levam uma
